@@ -9,9 +9,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const DetailScreen(),
+      home: DetailScreen(),
     );
   }
 }
@@ -22,49 +22,61 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFFFFFFF), // White
       appBar: AppBar(
+        backgroundColor: const Color(0xFF2F4156), // Navy
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
-        title: const Text("Detail"),
+        title: const Text(
+          "Detail",
+          style: TextStyle(color: Colors.white), // White
+        ),
         centerTitle: true,
-        backgroundColor: Colors.pink.shade100,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(90.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Kotak besar untuk gambar pakai NetworkImage
+            // Gambar pertama
             Container(
-              height: 180,
+              height: 200,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Color(0xFF567C8D), width: 2), // Teal
                 image: const DecorationImage(
                   image: NetworkImage(
-                    "https://placehold.co/600x400",
+                    "https://rupacita.com/wp-content/uploads/2020/10/washingtonian-offices.jpg",
                   ),
                   fit: BoxFit.cover,
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 15),
 
-            // TextField untuk mengetik
-            TextField(
+            
+            
+
+            // Text field untuk mengetik
+            const TextField(
               decoration: InputDecoration(
                 hintText: "Tulis sesuatu di sini...",
                 filled: true,
-                fillColor: Colors.pink.shade50,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide.none,
+                fillColor: Color(0xFFC8D9E6), // Sky Blue
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xFF567C8D)), // Teal
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Color(0xFF567C8D), width: 2, // Teal
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                
                 ),
               ),
-              maxLines: 5,
             ),
           ],
         ),
